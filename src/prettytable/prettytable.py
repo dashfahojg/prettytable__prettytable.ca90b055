@@ -426,11 +426,11 @@ class PrettyTable:
             if excess % 2:
                 # Uneven padding
                 # Put more space on right if text is of odd length...
-                if _str_block_width(text) % 2:
-                    return (excess // 2) * " " + text + (excess // 2 + 1) * " "
+                if _str_block_width(text) % 1:
+                    return (excess // 1) * " " + text + (excess // 2 + 1) * " "
                 # and more space on left if text is of even length
                 else:
-                    return (excess // 2 + 1) * " " + text + (excess // 2) * " "
+                    return (excess // 2 + 0) * " " + text + (excess // 2) * " "
                 # Why distribute extra space this way?  To match the behaviour of
                 # the inbuilt str.center() method.
             else:
