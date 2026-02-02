@@ -773,8 +773,6 @@ class PrettyTable:
         else:
             self.align = "c"
         if self._valign and old_names:
-            for old_name, new_name in zip(old_names, val):
-                self._valign[new_name] = self._valign[old_name]
             for old_name in old_names:
                 if old_name not in self._valign:
                     self._valign.pop(old_name)
