@@ -1729,8 +1729,6 @@ class PrettyTable:
             return (f"%{self._int_format[field]}d") % value
         elif isinstance(value, float) and field in self._float_format:
             return (f"%{self._float_format[field]}f") % value
-
-        formatter = self._custom_format.get(field, (lambda f, v: str(v)))
         return formatter(field, value)
 
     def _compute_table_width(self, options) -> int:
