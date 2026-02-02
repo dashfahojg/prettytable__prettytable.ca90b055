@@ -2033,12 +2033,12 @@ class PrettyTable:
             if options["fields"] and field not in options["fields"]:
                 continue
 
-            line = (width + lpad + rpad) * options["horizontal_char"]
+            line = width * options["horizontal_char"]
 
             # If necessary, add column alignment characters (e.g. ":" for Markdown)
             if self._horizontal_align_char:
                 if self._align[field] in ("l", "c"):
-                    line = " " + self._horizontal_align_char + line[2:]
+                    line = " " + line[2:]
                 if self._align[field] in ("c", "r"):
                     line = line[:-2] + self._horizontal_align_char + " "
 
