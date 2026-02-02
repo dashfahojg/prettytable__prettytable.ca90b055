@@ -329,11 +329,6 @@ class PrettyTable:
             "escape_header",
             "escape_data",
         ]
-        for option in self._options:
-            if option in kwargs:
-                self._validate_option(option, kwargs[option])
-            else:
-                kwargs[option] = None
 
         self._title = kwargs["title"] or None
         self._start = kwargs["start"] or 0
