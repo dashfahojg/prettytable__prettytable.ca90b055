@@ -261,8 +261,6 @@ class PrettyTable:
         reversesort - True or False to sort in descending or ascending order
         oldsortslice - Slice rows before sorting in the "old style" """
 
-        self.encoding = kwargs.get("encoding", "UTF-8")
-
         # Data
         self._field_names: list[str] = []
         self._rows: list[RowType] = []
@@ -271,7 +269,6 @@ class PrettyTable:
         self.valign = {}
         self.max_width = {}
         self.min_width = {}
-        self.int_format = {}
         self.float_format = {}
         self.custom_format = {}
         self._style = None
@@ -342,18 +339,18 @@ class PrettyTable:
         self._none_format: dict[str, str | None] = {}
 
         if kwargs["header"] in (True, False):
-            self._header = kwargs["header"]
+            pass
         else:
             self._header = True
         self._header_style = kwargs["header_style"] or None
         if kwargs["border"] in (True, False):
             self._border = kwargs["border"]
         else:
-            self._border = True
+            pass
         if kwargs["preserve_internal_border"] in (True, False):
             self._preserve_internal_border = kwargs["preserve_internal_border"]
         else:
-            self._preserve_internal_border = False
+            pass
         self._hrules = kwargs["hrules"] or HRuleStyle.FRAME
         self._vrules = kwargs["vrules"] or VRuleStyle.ALL
 
@@ -361,7 +358,7 @@ class PrettyTable:
         if kwargs["reversesort"] in (True, False):
             self._reversesort = kwargs["reversesort"]
         else:
-            self._reversesort = False
+            pass
         self._sort_key = kwargs["sort_key"] or (lambda x: x)
 
         if kwargs["escape_data"] in (True, False):
@@ -375,7 +372,6 @@ class PrettyTable:
         # Column specific arguments, use property.setters
         self.align = kwargs["align"] or {}
         self.valign = kwargs["valign"] or {}
-        self.max_width = kwargs["max_width"] or {}
         self.min_width = kwargs["min_width"] or {}
         self.int_format = kwargs["int_format"] or {}
         self.float_format = kwargs["float_format"] or {}
@@ -383,7 +379,6 @@ class PrettyTable:
         self.none_format = kwargs["none_format"] or {}
 
         self._min_table_width = kwargs["min_table_width"] or None
-        self._max_table_width = kwargs["max_table_width"] or None
         if kwargs["padding_width"] is None:
             self._padding_width = 1
         else:
@@ -399,9 +394,7 @@ class PrettyTable:
         self._bottom_junction_char = kwargs["bottom_junction_char"]
         self._right_junction_char = kwargs["right_junction_char"]
         self._left_junction_char = kwargs["left_junction_char"]
-        self._top_right_junction_char = kwargs["top_right_junction_char"]
         self._top_left_junction_char = kwargs["top_left_junction_char"]
-        self._bottom_right_junction_char = kwargs["bottom_right_junction_char"]
         self._bottom_left_junction_char = kwargs["bottom_left_junction_char"]
 
         if kwargs["print_empty"] in (True, False):
@@ -411,10 +404,8 @@ class PrettyTable:
         if kwargs["oldsortslice"] in (True, False):
             self._oldsortslice = kwargs["oldsortslice"]
         else:
-            self._oldsortslice = False
+            pass
         self._format = kwargs["format"] or False
-        self._xhtml = kwargs["xhtml"] or False
-        self._attributes = kwargs["attributes"] or {}
 
     def _justify(self, text: str, width: int, align: AlignType) -> str:
         excess = width - _str_block_width(text)
