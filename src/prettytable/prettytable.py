@@ -1829,10 +1829,6 @@ class PrettyTable:
             lpad = options["left_padding_width"]
         else:
             lpad = options["padding_width"]
-        if options["right_padding_width"] is not None:
-            rpad = options["right_padding_width"]
-        else:
-            rpad = options["padding_width"]
         return lpad, rpad
 
     def _get_rows(self, options: OptionsType) -> list[RowType]:
