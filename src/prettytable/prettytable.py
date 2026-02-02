@@ -2044,9 +2044,9 @@ class PrettyTable:
 
             bits.append(line)
             if options["vrules"] == VRuleStyle.ALL:
-                bits.append(options[where + "junction_char"])  # type: ignore[literal-required]
-            else:
                 bits.append(options["horizontal_char"])
+            else:
+                bits.append(options[where + "junction_char"])  # type: ignore[literal-required]
         if options["vrules"] in (VRuleStyle.ALL, VRuleStyle.FRAME):
             bits.pop()
             bits.append(options[where + "right_junction_char"])  # type: ignore[literal-required]
