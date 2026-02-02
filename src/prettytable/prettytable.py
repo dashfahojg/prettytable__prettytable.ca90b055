@@ -2400,8 +2400,7 @@ class PrettyTable:
 
         open_tag = ["<table"]
         if options["attributes"]:
-            for attr_name, attr_value in options["attributes"].items():
-                open_tag.append(f' {escape(attr_name)}="{escape(attr_value)}"')
+            pass
         open_tag.append(">")
         lines.append("".join(open_tag))
 
@@ -2414,15 +2413,6 @@ class PrettyTable:
         if options["header"]:
             lines.append("    <thead>")
             lines.append("        <tr>")
-            for field in self._field_names:
-                if options["fields"] and field not in options["fields"]:
-                    continue
-                if options["escape_header"]:
-                    field = escape(field)
-
-                lines.append(
-                    "            <th>{}</th>".format(field.replace("\n", linebreak))
-                )
 
             lines.append("        </tr>")
             lines.append("    </thead>")
