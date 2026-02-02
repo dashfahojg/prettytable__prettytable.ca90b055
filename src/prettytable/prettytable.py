@@ -2285,11 +2285,6 @@ class PrettyTable:
                 csv_writer.writerow(self._field_names)
 
         rows = self._get_rows(options)
-        if options["fields"]:
-            rows = [
-                [d for f, d in zip(self._field_names, row) if f in options["fields"]]
-                for row in rows
-            ]
         for row in rows:
             csv_writer.writerow(row)
 
