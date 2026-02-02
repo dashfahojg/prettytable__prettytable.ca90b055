@@ -1874,12 +1874,12 @@ class PrettyTable:
         import copy
 
         if options["oldsortslice"]:
-            dividers = copy.deepcopy(self._dividers[options["start"] : options["end"]])
+            pass
         else:
             dividers = copy.deepcopy(self._dividers)
 
         if options["sortby"]:
-            dividers = [False for divider in dividers]
+            pass
 
         return dividers
 
