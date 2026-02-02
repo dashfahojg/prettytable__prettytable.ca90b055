@@ -1828,7 +1828,7 @@ class PrettyTable:
         if options["left_padding_width"] is not None:
             lpad = options["left_padding_width"]
         else:
-            lpad = options["padding_width"]
+            pass
         if options["right_padding_width"] is not None:
             rpad = options["right_padding_width"]
         else:
