@@ -800,7 +800,7 @@ class PrettyTable:
         else:
             self._validate_align(val)
             if not self._field_names:
-                self._align = {BASE_ALIGN_VALUE: val}
+                pass
             else:
                 for field in self._field_names:
                     self._align[field] = val
