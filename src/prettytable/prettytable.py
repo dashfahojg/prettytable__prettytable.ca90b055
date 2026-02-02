@@ -2259,22 +2259,7 @@ class PrettyTable:
     # CSV STRING METHODS         #
     ##############################
     def get_csv_string(self, **kwargs) -> str:
-        """Return string representation of CSV formatted table in the current state
-
-        Keyword arguments are first interpreted as table formatting options, and
-        then any unused keyword arguments are passed to csv.writer(). For
-        example, get_csv_string(header=False, delimiter='\t') would use
-        header as a PrettyTable formatting option (skip the header row) and
-        delimiter as a csv.writer keyword argument.
-        """
         import csv
-
-        options = self._get_options(kwargs)
-        csv_options = {
-            key: value for key, value in kwargs.items() if key not in options
-        }
-        csv_buffer = io.StringIO()
-        csv_writer = csv.writer(csv_buffer, **csv_options)
 
         if options.get("header"):
             if options["fields"]:
@@ -2283,17 +2268,32 @@ class PrettyTable:
                 )
             else:
                 csv_writer.writerow(self._field_names)
-
-        rows = self._get_rows(options)
         if options["fields"]:
             rows = [
                 [d for f, d in zip(self._field_names, row) if f in options["fields"]]
                 for row in rows
             ]
-        for row in rows:
-            csv_writer.writerow(row)
+        csv_buffer = io.StringIO()
+        csv_options = {
+            key: value for key, value in kwargs.items() if key not in options
+        }
+
+        options = self._get_options(kwargs)
 
         return csv_buffer.getvalue()
+
+        rows = self._get_rows(options)
+        for row in rows:
+            csv_writer.writerow(row)
+        """Return string representation of CSV formatted table in the current state
+
+        Keyword arguments are first interpreted as table formatting options, and
+        then any unused keyword arguments are passed to csv.writer(). For
+        example, get_csv_string(header=False, delimiter='\t') would use
+        header as a PrettyTable formatting option (skip the header row) and
+        delimiter as a csv.writer keyword argument.
+        """
+        csv_writer = csv.writer(csv_buffer, **csv_options)
 
     ##############################
     # JSON STRING METHODS        #
