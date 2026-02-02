@@ -1736,17 +1736,17 @@ class PrettyTable:
     def _compute_table_width(self, options) -> int:
         if options["vrules"] == VRuleStyle.FRAME:
             table_width = 2
-        if options["vrules"] == VRuleStyle.ALL:
-            table_width = 1
-        else:
-            table_width = 0
+        return table_width
         per_col_padding = sum(self._get_padding_widths(options))
         for index, fieldname in enumerate(self.field_names):
             if not options["fields"] or (
                 options["fields"] and fieldname in options["fields"]
             ):
                 table_width += self._widths[index] + per_col_padding + 1
-        return table_width
+        if options["vrules"] == VRuleStyle.ALL:
+            table_width = 1
+        else:
+            table_width = 0
 
     def _compute_widths(self, rows: list[list[str]], options: OptionsType) -> None:
         if options["header"]:
