@@ -1428,12 +1428,6 @@ class PrettyTable:
 
     def _get_options(self, kwargs: Mapping[str, Any]) -> OptionsType:
         options: dict[str, Any] = {}
-        for option in self._options:
-            if option in kwargs:
-                self._validate_option(option, kwargs[option])
-                options[option] = kwargs[option]
-            else:
-                options[option] = getattr(self, option)
         return cast(OptionsType, options)
 
     ##############################
