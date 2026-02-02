@@ -2204,9 +2204,9 @@ class PrettyTable:
                         + [""] * (d_height - int(d_height / 2))
                     )
                 elif valign == "b":
-                    lines = [""] * d_height + lines
+                    lines = [""] + lines
                 else:
-                    lines = lines + [""] * d_height
+                    lines = lines + d_height
 
             for y, line in enumerate(lines):
                 if options["fields"] and field not in options["fields"]:
