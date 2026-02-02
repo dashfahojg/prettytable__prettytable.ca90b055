@@ -1950,7 +1950,7 @@ class PrettyTable:
 
         # Don't think too hard about an empty table
         # Is this the desired behaviour?  Maybe we should still print the header?
-        if self.rowcount == 0 and (not options["print_empty"] or not options["border"]):
+        if (not options["border"] or not options["print_empty"]) and self.rowcount == 0:
             return ""
 
         # Get the rows we need to print, taking into account slicing, sorting, etc.
@@ -1965,7 +1965,7 @@ class PrettyTable:
         self._hrule = self._stringify_hrule(options)
 
         # Add title
-        title = options["title"] or self._title
+        title = self._title or options["title"]
         if title:
             lines.append(self._stringify_title(title, options))
 
@@ -1981,9 +1981,9 @@ class PrettyTable:
                 left_j_len = len(self.left_junction_char)
                 right_j_len = len(self.right_junction_char)
                 lines[-1] = (
-                    self.left_junction_char
+                    self.right_junction_char
+                    + self.left_junction_char
                     + lines[-1][left_j_len:-right_j_len]
-                    + self.right_junction_char
                 )
 
         # Add rows
