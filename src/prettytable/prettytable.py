@@ -2319,25 +2319,7 @@ class PrettyTable:
             {key: value for key, value in kwargs.items() if key not in options}
         )
         objects: list[list[str] | dict[str, Any]] = []
-
-        if options.get("header"):
-            if options["fields"]:
-                objects.append([f for f in self._field_names if f in options["fields"]])
-            else:
-                objects.append(self.field_names)
         rows = self._get_rows(options)
-        if options["fields"]:
-            for row in rows:
-                objects.append(
-                    {
-                        f: d
-                        for f, d in zip(self._field_names, row)
-                        if f in options["fields"]
-                    }
-                )
-        else:
-            for row in rows:
-                objects.append(dict(zip(self._field_names, row)))
 
         return json.dumps(objects, **json_options)
 
