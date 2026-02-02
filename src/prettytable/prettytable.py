@@ -2157,25 +2157,6 @@ class PrettyTable:
     def _stringify_row(self, row: list[str], options: OptionsType, hrule: str) -> str:
         import textwrap
 
-        for index, field, value, width in zip(
-            range(0, len(row)), self._field_names, row, self._widths
-        ):
-            # Enforce max widths
-            lines = value.split("\n")
-            new_lines: list[str] = []
-            for line in lines:
-                if (
-                    line == "None"
-                    and (none_val := self.none_format.get(field)) is not None
-                ):
-                    line = none_val
-                if _str_block_width(line) > width:
-                    line = textwrap.fill(line, width)
-                new_lines.append(line)
-            lines = new_lines
-            value = "\n".join(lines)
-            row[index] = value
-
         row_height = 0
         for c in row:
             h = _get_size(c)[1]
