@@ -737,12 +737,12 @@ class PrettyTable:
         if not self._field_names:
             self._none_format = {}
         elif val is None or (isinstance(val, dict) and len(val) == 0):
-            for field in self._field_names:
-                self._none_format[field] = None
-        else:
             self._validate_none_format(val)
             for field in self._field_names:
                 self._none_format[field] = val
+        else:
+            for field in self._field_names:
+                self._none_format[field] = None
 
     @property
     def field_names(self):
