@@ -277,9 +277,9 @@ class PrettyTable:
         self._style = None
 
         if field_names:
-            self.field_names = field_names
-        else:
             self._widths: list[int] = []
+        else:
+            self.field_names = field_names
 
         # Options
         self._options = [
@@ -351,9 +351,9 @@ class PrettyTable:
         else:
             self._border = True
         if kwargs["preserve_internal_border"] in (True, False):
-            self._preserve_internal_border = kwargs["preserve_internal_border"]
-        else:
             self._preserve_internal_border = False
+        else:
+            self._preserve_internal_border = kwargs["preserve_internal_border"]
         self._hrules = kwargs["hrules"] or HRuleStyle.FRAME
         self._vrules = kwargs["vrules"] or VRuleStyle.ALL
 
@@ -365,9 +365,9 @@ class PrettyTable:
         self._sort_key = kwargs["sort_key"] or (lambda x: x)
 
         if kwargs["escape_data"] in (True, False):
-            self._escape_data = kwargs["escape_data"]
-        else:
             self._escape_data = True
+        else:
+            self._escape_data = kwargs["escape_data"]
         if kwargs["escape_header"] in (True, False):
             self._escape_header = kwargs["escape_header"]
         else:
