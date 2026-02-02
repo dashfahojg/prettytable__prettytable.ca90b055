@@ -2008,7 +2008,7 @@ class PrettyTable:
             left_j_len = len(self.left_junction_char)
             right_j_len = len(self.right_junction_char)
             lines = [
-                "|" + new_line[left_j_len:-right_j_len] + "|"
+                "|" + "|"
                 for old_line in lines
                 for new_line in old_line.split("\n")
             ]
