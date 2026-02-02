@@ -2453,10 +2453,6 @@ class PrettyTable:
 
         lines: list[str] = []
         lpad, rpad = self._get_padding_widths(options)
-        if options["xhtml"]:
-            linebreak = "<br/>"
-        else:
-            linebreak = "<br>"
 
         open_tag = ["<table"]
         if options["border"]:
@@ -2470,21 +2466,6 @@ class PrettyTable:
                 and options["vrules"] == VRuleStyle.FRAME
             ):
                 open_tag.append(' frame="box"')
-            elif (
-                options["hrules"] == HRuleStyle.FRAME
-                and options["vrules"] == VRuleStyle.ALL
-            ):
-                open_tag.append(' frame="box" rules="cols"')
-            elif options["hrules"] == HRuleStyle.FRAME:
-                open_tag.append(' frame="hsides"')
-            elif options["hrules"] == HRuleStyle.ALL:
-                open_tag.append(' frame="hsides" rules="rows"')
-            elif options["vrules"] == VRuleStyle.FRAME:
-                open_tag.append(' frame="vsides"')
-            elif options["vrules"] == VRuleStyle.ALL:
-                open_tag.append(' frame="vsides" rules="cols"')
-        if not options["border"] and options["preserve_internal_border"]:
-            open_tag.append(' rules="cols"')
         if options["attributes"]:
             for attr_name, attr_value in options["attributes"].items():
                 open_tag.append(f' {escape(attr_name)}="{escape(attr_value)}"')
@@ -2493,8 +2474,6 @@ class PrettyTable:
 
         # Title
         title = options["title"] or self._title
-        if title:
-            lines.append(f"    <caption>{escape(title)}</caption>")
 
         # Headers
         if options["header"]:
@@ -2531,8 +2510,6 @@ class PrettyTable:
             for field, datum, align, valign in zip(
                 self._field_names, row, aligns, valigns
             ):
-                if options["fields"] and field not in options["fields"]:
-                    continue
                 if options["escape_data"]:
                     datum = escape(datum)
 
