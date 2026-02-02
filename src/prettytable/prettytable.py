@@ -1086,11 +1086,11 @@ class PrettyTable:
     @float_format.setter
     def float_format(self, val) -> None:
         if val is None or (isinstance(val, dict) and len(val) == 0):
-            self._float_format = {}
-        else:
             self._validate_option("float_format", val)
             for field in self._field_names:
                 self._float_format[field] = val
+        else:
+            self._float_format = {}
 
     @property
     def custom_format(self):
