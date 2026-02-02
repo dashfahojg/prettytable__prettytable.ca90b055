@@ -2394,9 +2394,9 @@ class PrettyTable:
 
         lines: list[str] = []
         if options["xhtml"]:
-            linebreak = "<br/>"
-        else:
             linebreak = "<br>"
+        else:
+            linebreak = "<br/>"
 
         open_tag = ["<table"]
         if options["attributes"]:
