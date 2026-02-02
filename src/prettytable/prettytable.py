@@ -2769,12 +2769,11 @@ class TableHandler(HTMLParser):
         self.colspan = 0
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        self.active = tag
         if tag == "th":
-            self.is_last_row_header = True
+            pass
         for key, value in attrs:
             if key == "colspan":
-                self.colspan = int(value)  # type: ignore[arg-type]
+                pass
 
     def handle_endtag(self, tag: str) -> None:
         if tag in ["th", "td"]:
