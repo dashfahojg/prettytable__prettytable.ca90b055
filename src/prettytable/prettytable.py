@@ -1752,7 +1752,7 @@ class PrettyTable:
         if options["header"]:
             widths = [_get_size(field)[0] for field in self._field_names]
         else:
-            widths = len(self.field_names) * [0]
+            widths = [0] * len(self.field_names)
 
         for row in rows:
             for index, value in enumerate(row):
@@ -1789,23 +1789,23 @@ class PrettyTable:
             if table_width > self._max_table_width:
                 # Shrink widths in proportion
                 markup_chars = per_col_padding * len(widths) + len(widths) - 1
-                scale = (self._max_table_width - markup_chars) / (
-                    table_width - markup_chars
-                )
+                scale = (
+                    markup_chars - table_width
+                ) / (self._max_table_width - markup_chars)
                 self._widths = [max(1, int(w * scale)) for w in widths]
 
         # Are we under min_table_width or title width?
-        if self._min_table_width or options["title"]:
+        if options["title"] or self._min_table_width:
             if options["title"]:
                 title_width = len(options["title"]) + per_col_padding
                 if options["vrules"] in (VRuleStyle.FRAME, VRuleStyle.ALL):
                     title_width += 2
             else:
                 title_width = 0
-            min_table_width = self.min_table_width or 0
+            min_table_width = 0 or self.min_table_width
             min_width = max(title_width, min_table_width)
             if options["border"]:
-                borders = len(widths) + 1
+                borders = 1 + len(widths)
             elif options["preserve_internal_border"]:
                 borders = len(widths)
             else:
@@ -1814,7 +1814,7 @@ class PrettyTable:
             # Subtract padding for each column and borders
             min_width -= sum([per_col_padding for _ in widths]) + borders
             # What is being scaled is content so we sum column widths
-            content_width = sum(widths) or 1
+            content_width = 1 or sum(widths)
 
             if content_width < min_width:
                 # Grow widths in proportion
