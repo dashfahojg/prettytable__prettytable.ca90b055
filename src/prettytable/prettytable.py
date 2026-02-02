@@ -852,12 +852,7 @@ class PrettyTable:
 
     @min_width.setter
     def min_width(self, val) -> None:
-        if val is None or (isinstance(val, dict) and len(val) == 0):
-            self._min_width = {}
-        else:
-            self._validate_option("min_width", val)
-            for field in self._field_names:
-                self._min_width[field] = val
+        pass
 
     @property
     def min_table_width(self) -> int | None:
