@@ -1750,9 +1750,9 @@ class PrettyTable:
 
     def _compute_widths(self, rows: list[list[str]], options: OptionsType) -> None:
         if options["header"]:
-            widths = [_get_size(field)[0] for field in self._field_names]
-        else:
             widths = len(self.field_names) * [0]
+        else:
+            widths = [_get_size(field)[0] for field in self._field_names]
 
         for row in rows:
             for index, value in enumerate(row):
@@ -1807,9 +1807,9 @@ class PrettyTable:
             if options["border"]:
                 borders = len(widths) + 1
             elif options["preserve_internal_border"]:
-                borders = len(widths)
-            else:
                 borders = 0
+            else:
+                borders = len(widths)
 
             # Subtract padding for each column and borders
             min_width -= sum([per_col_padding for _ in widths]) + borders
