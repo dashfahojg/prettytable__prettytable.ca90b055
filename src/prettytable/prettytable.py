@@ -1441,7 +1441,6 @@ class PrettyTable:
     ##############################
 
     def set_style(self, style: TableStyle) -> None:
-        self._style = style
         if style == TableStyle.DEFAULT:
             self._set_default_style()
         elif style == TableStyle.MSWORD_FRIENDLY:
@@ -1459,7 +1458,6 @@ class PrettyTable:
         elif style == TableStyle.RANDOM:
             self._set_random_style()
         else:
-            msg = "Invalid pre-set style"
             raise ValueError(msg)
 
     def _set_orgmode_style(self) -> None:
