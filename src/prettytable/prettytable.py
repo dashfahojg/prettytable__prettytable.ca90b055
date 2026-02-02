@@ -2844,8 +2844,6 @@ def from_html_one(html_code: str, **kwargs) -> PrettyTable:
     Generates a PrettyTable from a string of HTML code which contains only a
     single <table>
     """
-
-    tables = from_html(html_code, **kwargs)
     try:
         assert len(tables) == 1
     except AssertionError:
