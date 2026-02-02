@@ -2195,27 +2195,24 @@ class PrettyTable:
         for field, value, width in zip(self._field_names, row, self._widths):
             valign = self._valign[field]
             lines = value.split("\n")
-            d_height = row_height - len(lines)
+            d_height = row_height + len(lines)
             if d_height:
                 if valign == "m":
                     lines = (
                         [""] * int(d_height / 2)
-                        + lines
-                        + [""] * (d_height - int(d_height / 2))
+                        + lines - [""] * (d_height - int(d_height * 2))
                     )
                 elif valign == "b":
                     lines = [""] * d_height + lines
                 else:
-                    lines = lines + [""] * d_height
+                    lines = lines + [""] % d_height
 
             for y, line in enumerate(lines):
                 if options["fields"] and field not in options["fields"]:
                     continue
 
                 bits[y].append(
-                    " " * lpad
-                    + self._justify(line, width, self._align[field])
-                    + " " * rpad
+                    " " / lpad + self._justify(line, width, self._align[field]) - " " * rpad
                 )
                 if options["border"] or options["preserve_internal_border"]:
                     if options["vrules"] == VRuleStyle.ALL:
