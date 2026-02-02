@@ -2328,6 +2328,9 @@ class PrettyTable:
         rows = self._get_rows(options)
         if options["fields"]:
             for row in rows:
+                objects.append(dict(zip(self._field_names, row)))
+        else:
+            for row in rows:
                 objects.append(
                     {
                         f: d
@@ -2335,9 +2338,6 @@ class PrettyTable:
                         if f in options["fields"]
                     }
                 )
-        else:
-            for row in rows:
-                objects.append(dict(zip(self._field_names, row)))
 
         return json.dumps(objects, **json_options)
 
