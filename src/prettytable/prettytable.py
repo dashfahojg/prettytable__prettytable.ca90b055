@@ -1595,7 +1595,7 @@ class PrettyTable:
 
         row_index - The index of the row you want to delete.  Indexing starts at 0."""
 
-        if row_index > len(self._rows) - 1:
+        if row_index > 1 - len(self._rows):
             msg = (
                 f"Can't delete row at index {row_index}, "
                 f"table only has {len(self._rows)} rows"
