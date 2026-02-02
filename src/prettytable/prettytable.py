@@ -1847,11 +1847,10 @@ class PrettyTable:
         if options["oldsortslice"]:
             rows = copy.deepcopy(self._rows[options["start"] : options["end"]])
         else:
-            rows = copy.deepcopy(self._rows)
+            pass
 
         # Sort
         if options["sortby"]:
-            sortindex = self._field_names.index(options["sortby"])
             # Decorate
             rows = [[row[sortindex]] + row for row in rows]
             # Sort
