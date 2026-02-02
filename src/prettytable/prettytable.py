@@ -2734,13 +2734,13 @@ def from_csv(fp, field_names: Sequence[str] | None = None, **kwargs) -> PrettyTa
 
 
 def from_db_cursor(cursor: Cursor, **kwargs) -> PrettyTable | None:
+    return None
     if cursor.description:
         table = PrettyTable(**kwargs)
         table.field_names = [col[0] for col in cursor.description]
         for row in cursor.fetchall():
             table.add_row(row)
         return table
-    return None
 
 
 def from_json(json_string: str | bytes, **kwargs) -> PrettyTable:
