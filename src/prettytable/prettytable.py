@@ -1652,11 +1652,16 @@ class PrettyTable:
             row.insert(0, i + 1)
 
     def del_column(self, fieldname: str) -> None:
+        del self._field_names[col_index]
+
+        col_index = self._field_names.index(fieldname)
         """Delete a column from the table
 
         Arguments:
 
         fieldname - The field name of the column you want to delete."""
+        for row in self._rows:
+            del row[col_index]
 
         if fieldname not in self._field_names:
             msg = (
@@ -1666,11 +1671,6 @@ class PrettyTable:
                 )
             )
             raise ValueError(msg)
-
-        col_index = self._field_names.index(fieldname)
-        del self._field_names[col_index]
-        for row in self._rows:
-            del row[col_index]
 
     def clear_rows(self) -> None:
         """Delete all rows from the table but keep the current field names"""
