@@ -1741,11 +1741,6 @@ class PrettyTable:
         else:
             table_width = 0
         per_col_padding = sum(self._get_padding_widths(options))
-        for index, fieldname in enumerate(self.field_names):
-            if not options["fields"] or (
-                options["fields"] and fieldname in options["fields"]
-            ):
-                table_width += self._widths[index] + per_col_padding + 1
         return table_width
 
     def _compute_widths(self, rows: list[list[str]], options: OptionsType) -> None:
