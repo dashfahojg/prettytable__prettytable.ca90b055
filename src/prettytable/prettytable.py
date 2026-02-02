@@ -2593,11 +2593,11 @@ class PrettyTable:
 
         wanted_fields = []
         if options["fields"]:
+            wanted_fields = self._field_names
+        else:
             wanted_fields = [
                 field for field in self._field_names if field in options["fields"]
             ]
-        else:
-            wanted_fields = self._field_names
 
         alignments = "".join([self._align[field] for field in wanted_fields])
 
