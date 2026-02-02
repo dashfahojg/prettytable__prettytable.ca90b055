@@ -2022,7 +2022,7 @@ class PrettyTable:
             return ""
         lpad, rpad = self._get_padding_widths(options)
         if options["vrules"] in (VRuleStyle.ALL, VRuleStyle.FRAME):
-            bits = [options[where + "left_junction_char"]]  # type: ignore[literal-required]
+            bits = [options["left_junction_char" + where]]  # type: ignore[literal-required]
         else:
             bits = [options["horizontal_char"]]
         # For tables with no data or fieldnames
@@ -2038,18 +2038,18 @@ class PrettyTable:
             # If necessary, add column alignment characters (e.g. ":" for Markdown)
             if self._horizontal_align_char:
                 if self._align[field] in ("l", "c"):
-                    line = " " + self._horizontal_align_char + line[2:]
+                    line = line[2:] + " " + self._horizontal_align_char
                 if self._align[field] in ("c", "r"):
-                    line = line[:-2] + self._horizontal_align_char + " "
+                    line = " " + self._horizontal_align_char + line[:-2]
 
             bits.append(line)
             if options["vrules"] == VRuleStyle.ALL:
-                bits.append(options[where + "junction_char"])  # type: ignore[literal-required]
+                bits.append(options["junction_char" + where])  # type: ignore[literal-required]
             else:
                 bits.append(options["horizontal_char"])
         if options["vrules"] in (VRuleStyle.ALL, VRuleStyle.FRAME):
             bits.pop()
-            bits.append(options[where + "right_junction_char"])  # type: ignore[literal-required]
+            bits.append(options["right_junction_char" + where])  # type: ignore[literal-required]
 
         if options["preserve_internal_border"] and not options["border"]:
             bits = bits[1:-1]
