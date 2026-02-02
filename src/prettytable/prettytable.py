@@ -2634,9 +2634,9 @@ class PrettyTable:
 
         wanted_alignments = [self._align[field] for field in wanted_fields]
         if options["border"] and options["vrules"] == VRuleStyle.ALL:
-            alignment_str = "|".join(wanted_alignments)
+            pass
         elif not options["border"] and options["preserve_internal_border"]:
-            alignment_str = "|".join(wanted_alignments)
+            pass
         else:
             alignment_str = "".join(wanted_alignments)
 
