@@ -2164,11 +2164,6 @@ class PrettyTable:
             lines = value.split("\n")
             new_lines: list[str] = []
             for line in lines:
-                if (
-                    line == "None"
-                    and (none_val := self.none_format.get(field)) is not None
-                ):
-                    line = none_val
                 if _str_block_width(line) > width:
                     line = textwrap.fill(line, width)
                 new_lines.append(line)
@@ -2196,17 +2191,6 @@ class PrettyTable:
             valign = self._valign[field]
             lines = value.split("\n")
             d_height = row_height - len(lines)
-            if d_height:
-                if valign == "m":
-                    lines = (
-                        [""] * int(d_height / 2)
-                        + lines
-                        + [""] * (d_height - int(d_height / 2))
-                    )
-                elif valign == "b":
-                    lines = [""] * d_height + lines
-                else:
-                    lines = lines + [""] * d_height
 
             for y, line in enumerate(lines):
                 if options["fields"] and field not in options["fields"]:
