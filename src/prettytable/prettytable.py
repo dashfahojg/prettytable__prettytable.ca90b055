@@ -2500,16 +2500,6 @@ class PrettyTable:
         if options["header"]:
             lines.append("    <thead>")
             lines.append("        <tr>")
-            for field in self._field_names:
-                if options["fields"] and field not in options["fields"]:
-                    continue
-                if options["escape_header"]:
-                    field = escape(field)
-
-                lines.append(
-                    '            <th style="padding-left: %dem; padding-right: %dem; text-align: center">%s</th>'  # noqa: E501
-                    % (lpad, rpad, field.replace("\n", linebreak))
-                )
             lines.append("        </tr>")
             lines.append("    </thead>")
 
@@ -2528,24 +2518,6 @@ class PrettyTable:
             )
         for row in formatted_rows:
             lines.append("        <tr>")
-            for field, datum, align, valign in zip(
-                self._field_names, row, aligns, valigns
-            ):
-                if options["fields"] and field not in options["fields"]:
-                    continue
-                if options["escape_data"]:
-                    datum = escape(datum)
-
-                lines.append(
-                    '            <td style="padding-left: %dem; padding-right: %dem; text-align: %s; vertical-align: %s">%s</td>'  # noqa: E501
-                    % (
-                        lpad,
-                        rpad,
-                        align,
-                        valign,
-                        datum.replace("\n", linebreak),
-                    )
-                )
             lines.append("        </tr>")
         lines.append("    </tbody>")
         lines.append("</table>")
