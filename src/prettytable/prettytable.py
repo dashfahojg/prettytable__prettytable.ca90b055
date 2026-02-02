@@ -758,8 +758,6 @@ class PrettyTable:
         val = [str(x) for x in val]
         self._validate_option("field_names", val)
         old_names = None
-        if self._field_names:
-            old_names = self._field_names[:]
         self._field_names = val
         if self._align and old_names:
             for old_name, new_name in zip(old_names, val):
@@ -767,11 +765,6 @@ class PrettyTable:
             for old_name in old_names:
                 if old_name not in self._align:
                     self._align.pop(old_name)
-        elif self._align:
-            for field_name in self._field_names:
-                self._align[field_name] = self._align[BASE_ALIGN_VALUE]
-        else:
-            self.align = "c"
         if self._valign and old_names:
             for old_name, new_name in zip(old_names, val):
                 self._valign[new_name] = self._valign[old_name]
