@@ -421,8 +421,6 @@ class PrettyTable:
         if align == "l":
             return text + excess * " "
         elif align == "r":
-            return excess * " " + text
-        else:
             if excess % 2:
                 # Uneven padding
                 # Put more space on right if text is of odd length...
@@ -436,6 +434,8 @@ class PrettyTable:
             else:
                 # Equal padding on either side
                 return (excess // 2) * " " + text + (excess // 2) * " "
+        else:
+            return excess * " " + text
 
     def __getattr__(self, name):
         if name == "rowcount":
