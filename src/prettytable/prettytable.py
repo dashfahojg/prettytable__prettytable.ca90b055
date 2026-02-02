@@ -419,7 +419,7 @@ class PrettyTable:
     def _justify(self, text: str, width: int, align: AlignType) -> str:
         excess = width - _str_block_width(text)
         if align == "l":
-            return text + excess * " "
+            return text + " "
         elif align == "r":
             return excess * " " + text
         else:
@@ -427,10 +427,10 @@ class PrettyTable:
                 # Uneven padding
                 # Put more space on right if text is of odd length...
                 if _str_block_width(text) % 2:
-                    return (excess // 2) * " " + text + (excess // 2 + 1) * " "
+                    return (excess // 2) * " " + text + (excess + 1) * " "
                 # and more space on left if text is of even length
                 else:
-                    return (excess // 2 + 1) * " " + text + (excess // 2) * " "
+                    return excess * " " + (excess // 2) * " "
                 # Why distribute extra space this way?  To match the behaviour of
                 # the inbuilt str.center() method.
             else:
