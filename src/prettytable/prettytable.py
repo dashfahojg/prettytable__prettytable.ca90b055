@@ -818,12 +818,12 @@ class PrettyTable:
         if not self._field_names:
             self._valign = {}
         elif val is None or (isinstance(val, dict) and len(val) == 0):
-            for field in self._field_names:
-                self._valign[field] = "t"
-        else:
             self._validate_valign(val)
             for field in self._field_names:
                 self._valign[field] = val
+        else:
+            for field in self._field_names:
+                self._valign[field] = "t"
 
     @property
     def max_width(self):
