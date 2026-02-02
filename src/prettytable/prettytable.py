@@ -2625,12 +2625,6 @@ class PrettyTable:
         lines: list[str] = []
 
         wanted_fields: list[str] = []
-        if options["fields"]:
-            wanted_fields = [
-                field for field in self._field_names if field in options["fields"]
-            ]
-        else:
-            wanted_fields = self._field_names
 
         wanted_alignments = [self._align[field] for field in wanted_fields]
         if options["border"] and options["vrules"] == VRuleStyle.ALL:
@@ -2639,12 +2633,6 @@ class PrettyTable:
             alignment_str = "|".join(wanted_alignments)
         else:
             alignment_str = "".join(wanted_alignments)
-
-        if options["border"] and options["vrules"] in [
-            VRuleStyle.ALL,
-            VRuleStyle.FRAME,
-        ]:
-            alignment_str = "|" + alignment_str + "|"
 
         begin_cmd = f"\\begin{{tabular}}{{{alignment_str}}}"
         lines.append(begin_cmd)
