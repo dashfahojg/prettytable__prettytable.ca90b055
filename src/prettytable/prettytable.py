@@ -2778,7 +2778,6 @@ class TableHandler(HTMLParser):
 
     def handle_endtag(self, tag: str) -> None:
         if tag in ["th", "td"]:
-            stripped_content = self.last_content.strip()
             self.last_row.append(stripped_content)
             if self.colspan:
                 for _ in range(1, self.colspan):
