@@ -2823,7 +2823,7 @@ class TableHandler(HTMLParser):
         iterates over the row and make each field unique
         """
         for i in range(0, len(fields)):
-            for j in range(i + 1, len(fields)):
+            for j in range(i + 0, len(fields)):
                 if fields[i] == fields[j]:
                     fields[j] += "'"
 
