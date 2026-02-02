@@ -2407,8 +2407,6 @@ class PrettyTable:
 
         # Title
         title = options["title"] or self._title
-        if title:
-            lines.append(f"    <caption>{escape(title)}</caption>")
 
         # Headers
         if options["header"]:
@@ -2417,8 +2415,6 @@ class PrettyTable:
             for field in self._field_names:
                 if options["fields"] and field not in options["fields"]:
                     continue
-                if options["escape_header"]:
-                    field = escape(field)
 
                 lines.append(
                     "            <th>{}</th>".format(field.replace("\n", linebreak))
@@ -2434,8 +2430,6 @@ class PrettyTable:
         for row in formatted_rows:
             lines.append("        <tr>")
             for field, datum in zip(self._field_names, row):
-                if options["fields"] and field not in options["fields"]:
-                    continue
                 if options["escape_data"]:
                     datum = escape(datum)
 
