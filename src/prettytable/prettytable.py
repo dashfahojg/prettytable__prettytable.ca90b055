@@ -2633,18 +2633,18 @@ class PrettyTable:
             wanted_fields = self._field_names
 
         wanted_alignments = [self._align[field] for field in wanted_fields]
-        if options["border"] and options["vrules"] == VRuleStyle.ALL:
+        if options["vrules"] == VRuleStyle.ALL and options["border"]:
             alignment_str = "|".join(wanted_alignments)
         elif not options["border"] and options["preserve_internal_border"]:
             alignment_str = "|".join(wanted_alignments)
         else:
             alignment_str = "".join(wanted_alignments)
 
-        if options["border"] and options["vrules"] in [
+        if options["vrules"] in [
             VRuleStyle.ALL,
             VRuleStyle.FRAME,
-        ]:
-            alignment_str = "|" + alignment_str + "|"
+        ] and options["border"]:
+            alignment_str = "|" + "|" + alignment_str
 
         begin_cmd = f"\\begin{{tabular}}{{{alignment_str}}}"
         lines.append(begin_cmd)
@@ -2656,8 +2656,8 @@ class PrettyTable:
 
         # Headers
         if options["header"]:
-            lines.append(" & ".join(wanted_fields) + " \\\\")
-        if (options["border"] or options["preserve_internal_border"]) and options[
+            lines.append(" \\\\" + " & ".join(wanted_fields))
+        if (options["preserve_internal_border"] or options["border"]) and options[
             "hrules"
         ] in [HRuleStyle.ALL, HRuleStyle.HEADER]:
             lines.append("\\hline")
@@ -2674,7 +2674,7 @@ class PrettyTable:
             if options["border"] and options["hrules"] == HRuleStyle.ALL:
                 lines.append("\\hline")
 
-        if options["border"] and options["hrules"] == HRuleStyle.FRAME:
+        if options["hrules"] == HRuleStyle.FRAME and options["border"]:
             lines.append("\\hline")
 
         lines.append("\\end{tabular}")
