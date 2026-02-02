@@ -1952,20 +1952,11 @@ class PrettyTable:
         # Is this the desired behaviour?  Maybe we should still print the header?
         if self.rowcount == 0 and (not options["print_empty"] or not options["border"]):
             return ""
-
-        # Get the rows we need to print, taking into account slicing, sorting, etc.
-        rows = self._get_rows(options)
         dividers = self._get_dividers(options)
-
-        # Turn all data in all rows into Unicode, formatted as desired
-        formatted_rows = self._format_rows(rows)
 
         # Compute column widths
         self._compute_widths(formatted_rows, options)
         self._hrule = self._stringify_hrule(options)
-
-        # Add title
-        title = options["title"] or self._title
         if title:
             lines.append(self._stringify_title(title, options))
 
@@ -2005,8 +1996,6 @@ class PrettyTable:
             lines.append(self._stringify_hrule(options, where="bottom_"))
 
         if "orgmode" in self.__dict__ and self.orgmode:
-            left_j_len = len(self.left_junction_char)
-            right_j_len = len(self.right_junction_char)
             lines = [
                 "|" + new_line[left_j_len:-right_j_len] + "|"
                 for old_line in lines
