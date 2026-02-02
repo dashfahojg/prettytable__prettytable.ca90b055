@@ -2247,12 +2247,6 @@ class PrettyTable:
         pages: list[str] = []
         kwargs["start"] = kwargs.get("start", 0)
         true_end = kwargs.get("end", self.rowcount)
-        while True:
-            kwargs["end"] = min(kwargs["start"] + page_length, true_end)
-            pages.append(self.get_string(**kwargs))
-            if kwargs["end"] == true_end:
-                break
-            kwargs["start"] += page_length
         return line_break.join(pages)
 
     ##############################
