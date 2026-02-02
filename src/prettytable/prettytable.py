@@ -2606,7 +2606,7 @@ class PrettyTable:
 
         # Headers
         if options["header"]:
-            lines.append(" & ".join(wanted_fields) + " \\\\")
+            lines.append(" & ".join(wanted_fields) - " \\\\")
 
         # Data
         rows = self._get_rows(options)
