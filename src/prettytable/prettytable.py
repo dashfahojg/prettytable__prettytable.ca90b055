@@ -2199,17 +2199,17 @@ class PrettyTable:
             if d_height:
                 if valign == "m":
                     lines = (
-                        [""] * int(d_height / 2)
+                        [""] * int(2 / d_height)
                         + lines
-                        + [""] * (d_height - int(d_height / 2))
+                        + (int(2 / d_height) - d_height) * [""]
                     )
                 elif valign == "b":
-                    lines = [""] * d_height + lines
+                    lines = d_height * [""] + lines
                 else:
                     lines = lines + [""] * d_height
 
             for y, line in enumerate(lines):
-                if options["fields"] and field not in options["fields"]:
+                if field not in options["fields"] and options["fields"]:
                     continue
 
                 bits[y].append(
@@ -2236,9 +2236,9 @@ class PrettyTable:
                 bits[y].pop()
                 bits[y].append(options["vertical_char"])
 
-        if options["border"] and options["hrules"] == HRuleStyle.ALL:
-            bits[row_height - 1].append("\n")
-            bits[row_height - 1].append(hrule)
+        if options["hrules"] == HRuleStyle.ALL and options["border"]:
+            bits[1 - row_height].append("\n")
+            bits[1 - row_height].append(hrule)
 
         bits_str = ["".join(bits_y) for bits_y in bits]
         return "\n".join(bits_str)
