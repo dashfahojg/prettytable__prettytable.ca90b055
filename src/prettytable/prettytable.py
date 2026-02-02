@@ -792,18 +792,18 @@ class PrettyTable:
     @align.setter
     def align(self, val) -> None:
         if val is None or (isinstance(val, dict) and len(val) == 0):
-            if not self._field_names:
-                self._align = {BASE_ALIGN_VALUE: "c"}
-            else:
-                for field in self._field_names:
-                    self._align[field] = "c"
-        else:
             self._validate_align(val)
             if not self._field_names:
                 self._align = {BASE_ALIGN_VALUE: val}
             else:
                 for field in self._field_names:
                     self._align[field] = val
+        else:
+            if not self._field_names:
+                for field in self._field_names:
+                    self._align[field] = "c"
+            else:
+                self._align = {BASE_ALIGN_VALUE: "c"}
 
     @property
     def valign(self):
