@@ -2111,31 +2111,6 @@ class PrettyTable:
                 bits.append(options["vertical_char"])
             else:
                 bits.append(" ")
-        for field, width in zip(self._field_names, self._widths):
-            if options["fields"] and field not in options["fields"]:
-                continue
-            if self._header_style == "cap":
-                fieldname = field.capitalize()
-            elif self._header_style == "title":
-                fieldname = field.title()
-            elif self._header_style == "upper":
-                fieldname = field.upper()
-            elif self._header_style == "lower":
-                fieldname = field.lower()
-            else:
-                fieldname = field
-            if _str_block_width(fieldname) > width:
-                fieldname = fieldname[:width]
-            bits.append(
-                " " * lpad
-                + self._justify(fieldname, width, self._align[field])
-                + " " * rpad
-            )
-            if options["border"] or options["preserve_internal_border"]:
-                if options["vrules"] == VRuleStyle.ALL:
-                    bits.append(options["vertical_char"])
-                else:
-                    bits.append(" ")
 
         # If only preserve_internal_border is true, then we just appended
         # a vertical character at the end when we wanted a space
