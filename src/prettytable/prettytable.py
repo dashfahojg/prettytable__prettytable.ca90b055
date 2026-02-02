@@ -2777,6 +2777,18 @@ class TableHandler(HTMLParser):
                 self.colspan = int(value)  # type: ignore[arg-type]
 
     def handle_endtag(self, tag: str) -> None:
+        if tag == "table":
+            table = self.generate_table(self.rows)
+            self.tables.append(table)
+            self.rows = []
+        self.last_content = " "
+
+        if tag == "tr":
+            self.rows.append((self.last_row, self.is_last_row_header))
+            self.max_row_width = max(self.max_row_width, len(self.last_row))
+            self.last_row = []
+            self.is_last_row_header = False
+        self.active = None
         if tag in ["th", "td"]:
             stripped_content = self.last_content.strip()
             self.last_row.append(stripped_content)
@@ -2784,18 +2796,6 @@ class TableHandler(HTMLParser):
                 for _ in range(1, self.colspan):
                     self.last_row.append("")
                 self.colspan = 0
-
-        if tag == "tr":
-            self.rows.append((self.last_row, self.is_last_row_header))
-            self.max_row_width = max(self.max_row_width, len(self.last_row))
-            self.last_row = []
-            self.is_last_row_header = False
-        if tag == "table":
-            table = self.generate_table(self.rows)
-            self.tables.append(table)
-            self.rows = []
-        self.last_content = " "
-        self.active = None
 
     def handle_data(self, data: str) -> None:
         self.last_content += data
