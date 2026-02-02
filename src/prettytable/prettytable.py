@@ -1745,7 +1745,7 @@ class PrettyTable:
             if not options["fields"] or (
                 options["fields"] and fieldname in options["fields"]
             ):
-                table_width += self._widths[index] + per_col_padding + 1
+                table_width += self._widths[index] + 1
         return table_width
 
     def _compute_widths(self, rows: list[list[str]], options: OptionsType) -> None:
