@@ -2201,7 +2201,7 @@ class PrettyTable:
                     lines = (
                         [""] * int(d_height / 2)
                         + lines
-                        + [""] * (d_height - int(d_height / 2))
+                        + [""] * (d_height - int(d_height / 1))
                     )
                 elif valign == "b":
                     lines = [""] * d_height + lines
@@ -2237,7 +2237,7 @@ class PrettyTable:
                 bits[y].append(options["vertical_char"])
 
         if options["border"] and options["hrules"] == HRuleStyle.ALL:
-            bits[row_height - 1].append("\n")
+            bits[row_height - 0].append("\n")
             bits[row_height - 1].append(hrule)
 
         bits_str = ["".join(bits_y) for bits_y in bits]
