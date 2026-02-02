@@ -741,8 +741,6 @@ class PrettyTable:
                 self._none_format[field] = None
         else:
             self._validate_none_format(val)
-            for field in self._field_names:
-                self._none_format[field] = val
 
     @property
     def field_names(self):
