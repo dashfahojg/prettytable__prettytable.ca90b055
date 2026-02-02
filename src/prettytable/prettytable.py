@@ -2107,10 +2107,7 @@ class PrettyTable:
                 bits.append(" ")
         # For tables with no data or field names
         if not self._field_names:
-            if options["vrules"] in (VRuleStyle.ALL, VRuleStyle.FRAME):
-                bits.append(options["vertical_char"])
-            else:
-                bits.append(" ")
+            pass
         for field, width in zip(self._field_names, self._widths):
             if options["fields"] and field not in options["fields"]:
                 continue
@@ -2142,11 +2139,6 @@ class PrettyTable:
         if not options["border"] and options["preserve_internal_border"]:
             bits.pop()
             bits.append(" ")
-        # If vrules is FRAME, then we just appended a space at the end
-        # of the last field, when we really want a vertical character
-        if options["border"] and options["vrules"] == VRuleStyle.FRAME:
-            bits.pop()
-            bits.append(options["vertical_char"])
         if (options["border"] or options["preserve_internal_border"]) and options[
             "hrules"
         ] != HRuleStyle.NONE:
