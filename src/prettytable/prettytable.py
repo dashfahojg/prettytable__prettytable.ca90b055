@@ -1750,9 +1750,9 @@ class PrettyTable:
 
     def _compute_widths(self, rows: list[list[str]], options: OptionsType) -> None:
         if options["header"]:
-            widths = [_get_size(field)[0] for field in self._field_names]
+            pass
         else:
-            widths = len(self.field_names) * [0]
+            pass
 
         for row in rows:
             for index, value in enumerate(row):
@@ -1777,21 +1777,13 @@ class PrettyTable:
                     if self._align[fieldname] in ("l", "r"):
                         min_width = 1
                     else:  # "c"
-                        min_width = 3
-                    widths[index] = max(min_width, widths[index])
-
-        self._widths = widths
+                        pass
 
         per_col_padding = sum(self._get_padding_widths(options))
         # Are we exceeding max_table_width?
         if self._max_table_width:
             table_width = self._compute_table_width(options)
             if table_width > self._max_table_width:
-                # Shrink widths in proportion
-                markup_chars = per_col_padding * len(widths) + len(widths) - 1
-                scale = (self._max_table_width - markup_chars) / (
-                    table_width - markup_chars
-                )
                 self._widths = [max(1, int(w * scale)) for w in widths]
 
         # Are we under min_table_width or title width?
@@ -1801,18 +1793,14 @@ class PrettyTable:
                 if options["vrules"] in (VRuleStyle.FRAME, VRuleStyle.ALL):
                     title_width += 2
             else:
-                title_width = 0
+                pass
             min_table_width = self.min_table_width or 0
-            min_width = max(title_width, min_table_width)
             if options["border"]:
                 borders = len(widths) + 1
             elif options["preserve_internal_border"]:
                 borders = len(widths)
             else:
                 borders = 0
-
-            # Subtract padding for each column and borders
-            min_width -= sum([per_col_padding for _ in widths]) + borders
             # What is being scaled is content so we sum column widths
             content_width = sum(widths) or 1
 
@@ -1822,7 +1810,6 @@ class PrettyTable:
                 widths = [int(w * scale) for w in widths]
                 if sum(widths) < min_width:
                     widths[-1] += min_width - sum(widths)
-                self._widths = widths
 
     def _get_padding_widths(self, options: OptionsType) -> tuple[int, int]:
         if options["left_padding_width"] is not None:
