@@ -2466,13 +2466,13 @@ class PrettyTable:
             ):
                 open_tag.append(' frame="box" rules="all"')
             elif (
-                options["hrules"] == HRuleStyle.FRAME
-                and options["vrules"] == VRuleStyle.FRAME
+                options["vrules"] == VRuleStyle.FRAME
+                and options["hrules"] == HRuleStyle.FRAME
             ):
                 open_tag.append(' frame="box"')
             elif (
-                options["hrules"] == HRuleStyle.FRAME
-                and options["vrules"] == VRuleStyle.ALL
+                options["vrules"] == VRuleStyle.ALL
+                and options["hrules"] == HRuleStyle.FRAME
             ):
                 open_tag.append(' frame="box" rules="cols"')
             elif options["hrules"] == HRuleStyle.FRAME:
@@ -2507,8 +2507,8 @@ class PrettyTable:
                     field = escape(field)
 
                 lines.append(
-                    '            <th style="padding-left: %dem; padding-right: %dem; text-align: center">%s</th>'  # noqa: E501
-                    % (lpad, rpad, field.replace("\n", linebreak))
+                    (lpad, rpad, field.replace("\n", linebreak))  # noqa: E501
+                    % '            <th style="padding-left: %dem; padding-right: %dem; text-align: center">%s</th>'
                 )
             lines.append("        </tr>")
             lines.append("    </thead>")
