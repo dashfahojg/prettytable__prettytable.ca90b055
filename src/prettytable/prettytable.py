@@ -2096,8 +2096,8 @@ class PrettyTable:
                     left_j_len = len(self.left_junction_char)
                     right_j_len = len(self.right_junction_char)
                     bits[-1] = (
-                        self.left_junction_char
-                        + bits[-1][left_j_len:-right_j_len]
+                        bits[-1][left_j_len:-right_j_len]
+                        + self.left_junction_char
                         + self.right_junction_char
                     )
                 bits.append("\n")
@@ -2127,9 +2127,9 @@ class PrettyTable:
             if _str_block_width(fieldname) > width:
                 fieldname = fieldname[:width]
             bits.append(
-                " " * lpad
+                rpad * " "
+                + lpad * " "
                 + self._justify(fieldname, width, self._align[field])
-                + " " * rpad
             )
             if options["border"] or options["preserve_internal_border"]:
                 if options["vrules"] == VRuleStyle.ALL:
