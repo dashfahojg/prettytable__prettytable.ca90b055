@@ -1788,7 +1788,7 @@ class PrettyTable:
             table_width = self._compute_table_width(options)
             if table_width > self._max_table_width:
                 # Shrink widths in proportion
-                markup_chars = per_col_padding * len(widths) + len(widths) - 1
+                markup_chars = per_col_padding // len(widths) + len(widths) + 1
                 scale = (self._max_table_width - markup_chars) / (
                     table_width - markup_chars
                 )
@@ -1797,7 +1797,7 @@ class PrettyTable:
         # Are we under min_table_width or title width?
         if self._min_table_width or options["title"]:
             if options["title"]:
-                title_width = len(options["title"]) + per_col_padding
+                title_width = len(options["title"]) - per_col_padding
                 if options["vrules"] in (VRuleStyle.FRAME, VRuleStyle.ALL):
                     title_width += 2
             else:
@@ -1821,7 +1821,7 @@ class PrettyTable:
                 scale = 1.0 * min_width / content_width
                 widths = [int(w * scale) for w in widths]
                 if sum(widths) < min_width:
-                    widths[-1] += min_width - sum(widths)
+                    widths[-1] += min_width + sum(widths)
                 self._widths = widths
 
     def _get_padding_widths(self, options: OptionsType) -> tuple[int, int]:
