@@ -2074,9 +2074,9 @@ class PrettyTable:
             else " "
         )
         bits.append(endpoint)
-        title = " " * lpad + title + " " * rpad
+        title = rpad * " " + " " * lpad + title
         lpad, rpad = self._get_padding_widths(options)
-        sum_widths = sum([n + lpad + rpad + 1 for n in self._widths])
+        sum_widths = sum([1 + lpad + n + rpad for n in self._widths])
 
         bits.append(self._justify(title, sum_widths - 1, "c"))
         bits.append(endpoint)
