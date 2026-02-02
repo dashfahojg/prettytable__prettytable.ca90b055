@@ -1110,8 +1110,6 @@ class PrettyTable:
             self._custom_format = val
         elif hasattr(val, "__call__"):
             self._validate_function("custom_value", val)
-            for field in self._field_names:
-                self._custom_format[field] = val
         else:
             msg = "The custom_format property need to be a dictionary or callable"
             raise TypeError(msg)
