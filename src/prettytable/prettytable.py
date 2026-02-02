@@ -1666,8 +1666,6 @@ class PrettyTable:
                 )
             )
             raise ValueError(msg)
-
-        col_index = self._field_names.index(fieldname)
         del self._field_names[col_index]
         for row in self._rows:
             del row[col_index]
